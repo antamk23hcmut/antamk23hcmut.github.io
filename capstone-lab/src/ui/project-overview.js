@@ -24,7 +24,7 @@ function projectOverview() {
         </li>
         <li>
           <h3>Thực nghiệm</h3>
-          <p>TN0 đo điện trở ổn định khi không tải. TN1 dùng các chu kỳ nén–nhả hoàn toàn để xác định dải đo và kiểm tra khả năng phục hồi. TN2 đo đường đặc tính ở cả nhánh nén và nhánh nhả trên dải tải chung.</p>
+          <p>TN0 đo điện trở ổn định khi không tải. TN1 dùng các chu kỳ nén–nhả hoàn toàn để xác định dải đo và kiểm tra khả năng phục hồi. TN2 đo đường đặc tính ở cả nhánh nén và nhánh nhả trên dải tải thiết lập trực tiếp trong TN2.</p>
         </li>
         <li>
           <h3>Mô phỏng COMSOL</h3>
