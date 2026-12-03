@@ -10,7 +10,7 @@ function tn2entry(s) {
   const range = tn2LoadRange(s);
   const settings = state.settings;
   const setup = s.tn2.length
-    ? `<p>Dải tải đã lưu cho mẫu: ${range ? range.join(' – ') + ' N' : 'Chưa đủ mức lực'}.</p>`
+    ? `<div class="bar"><p>Dải tải đã lưu cho mẫu: ${range ? range.join(' – ') + ' N' : 'Chưa đủ mức lực'}.</p><button type="button" onclick="resetTN2()">Đặt lại TN2 của mẫu</button></div>`
     : `<form onsubmit="event.preventDefault();init2(this)">
         <p>Nhập dải tải và bước tải cho TN2. Các giá trị được điền sẵn khi tạo dãy cho mẫu tiếp theo.</p>
         <label class="field">Fₗ · Lực dưới (N)<input name="lower" type="number" min="0" step="any" value="${esc(settings.tn2Lower)}" required></label>
@@ -59,6 +59,17 @@ function init2(form) {
     ...forces.slice().reverse().map(f => ({ f, branch: 'Nhả' }))
   ];
   Object.assign(state.settings, { tn2Lower: lower.value, tn2Upper: upper.value, step2: step.value });
+  save();
+  render();
+}
+
+function resetTN2() {
+  const s = sample();
+  if (!s.tn2.length) return;
+  if (!confirm(`Xóa bảng nén – nhả và toàn bộ số đo TN2 của mẫu ${key()}, kể cả điện trở sau phục hồi? Bạn có thể tạo lại bảng với bước tải mới.`)) return;
+  s.tn2 = [];
+  delete s.after2;
+  stage = 0;
   save();
   render();
 }
