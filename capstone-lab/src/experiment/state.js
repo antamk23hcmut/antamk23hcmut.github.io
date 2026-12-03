@@ -1,5 +1,23 @@
 function set(k,v){sample()[k]=v;save();render()}
-function setting(k,v){if(k==='step1'&&all().some(s=>s.tn1.length)&&String(v)!==String(state.settings.step1)){alert('Bước tải đã được sử dụng; giữ nguyên để so sánh các mẫu.');render();return}state.settings[k]=v;save();render()}
+function setting(k,v) {
+  if (k === 'step1' && v !== state.settings.step1) {
+    const oldStep = state.settings.step1;
+    for (const s of Object.values(state.samples)) {
+      if (!s.tn1?.length) continue;
+      const first = s.tn1[0];
+      if (!positive(first.f) && !Object.hasOwn(first.conditions ?? {}, 'step1')) {
+        first.conditions = { ...first.conditions, step1: positive(oldStep) ? +oldStep : null };
+      }
+      s.tn1.forEach((cycle, index) => {
+        const force = tn1Force(cycle, index, s);
+        if (!val(cycle.f) && val(force)) cycle.f = force;
+      });
+    }
+  }
+  state.settings[k] = v;
+  save();
+  render();
+}
 function cell(a,i,k,v){sample()[a][i][k]=v;save()}
 function add(a){if(sample()[a].length<100){sample()[a].push({});save();render()}}
 

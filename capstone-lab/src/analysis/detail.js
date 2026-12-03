@@ -1,8 +1,7 @@
 function tn1ResistanceCharts(s, sampleId) {
   const cycles = s.tn1.map((cycle, index) => {
-    const step = cycle.conditions?.step1 ?? state.settings.step1;
-    const force = val(cycle.f) && +cycle.f >= 0 ? +cycle.f
-      : !val(cycle.f) && positive(step) ? (index + 1) * +step : null;
+    const nominalForce = tn1Force(cycle, index, s);
+    const force = val(nominalForce) && nominalForce >= 0 ? nominalForce : null;
     return { cycle, number: index + 1, force, status: tn1metrics(cycle, index, s).status };
   });
   const measurements = [
