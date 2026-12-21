@@ -19,6 +19,7 @@ body{font-family:Inter,"Segoe UI",Arial,sans-serif}
 #account{overflow-wrap:anywhere}button:disabled{opacity:.5;cursor:wait}button:active{transform:translateY(1px)}
 .ghost{border:0;color:#00776c}
 @media(max-width:790px){#gate{display:block}#cover{gap:12px;padding:25px}#cover svg,#cover p,#cover footer{display:none}#cover h1{font-size:32px;margin:4px 0}#login{padding:22px 0}}
+#shift{padding:16px 20px}.durations{display:flex;flex-wrap:wrap;gap:6px 26px;border-top:1px solid #e3ebee;padding-top:12px;margin-top:12px;font-size:13px;color:#526b7e}.durations b{color:#14394a;margin-left:4px}.evening{background:#153b52;color:white;border-color:#153b52}.evening:disabled{background:#edf2f6;color:#586e80;opacity:1;cursor:not-allowed;border-color:#dae3e9}.amber{background:#fff2da;color:#965210}#shiftForm input{min-width:0}#shiftForm p{line-height:1.6}
 </style>
 <div id="gate"><section id="cover"><strong>PVA LAB</strong><div><h1>Nhật ký<br>hòa tan PVA</h1><p>Theo dõi từng lần cân, từ lúc ngâm IPA đến khi kiểm tra dòng qua kênh.</p></div>
 <svg viewBox="0 0 500 225" aria-hidden="true"><defs><pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#7296a9"/></pattern><linearGradient id="tube"><stop stop-color="#79aefc"/><stop offset="1" stop-color="#51e8bb"/></linearGradient></defs><rect width="500" height="225" fill="url(#dots)"/><g fill="none" stroke="url(#tube)" stroke-width="9" stroke-linecap="round"><path d="M20 43H80C135 43 83 183 138 183S141 43 196 43 199 183 254 183 257 43 312 43 315 183 370 183H476"/><circle cx="20" cy="43" r="13"/><circle cx="476" cy="183" r="13"/></g></svg>
@@ -28,8 +29,8 @@ body{font-family:Inter,"Segoe UI",Arial,sans-serif}
 <button class="primary">Đăng nhập</button><button id="register">Tạo tài khoản</button><p id="authMsg" role="status"></p><hr><button type="button" class="ghost" onclick="openLab(null)">Dùng thử trên thiết bị này →</button><p style="text-align:center">Chế độ khách chỉ lưu trong trình duyệt.</p></form></div>
 <div id="lab" hidden><header><nav><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#50ddc2" stroke-width="3"><path d="M5 5H23a5 5 0 0 1 0 10H9a5 5 0 0 0 0 10h18"/><circle cx="5" cy="5" r="2"/><circle cx="27" cy="25" r="2"/></svg><strong>PVA LAB</strong><small id="saved"></small><button class="push" onclick="guide.showModal()">Quy trình & công thức</button><button onclick="file.click()">Nhập JSON / HTML</button><input hidden type="file" id="file" accept=".json,.html"><button onclick="download('PVA-backup.json',JSON.stringify(db,null,2))">Sao lưu JSON</button><button id="exit" onclick="leave()">Đăng xuất</button></nav></header>
 <main><div class="row card" style="margin:16px 0;padding:12px 16px"><b id="account"></b><p id="info" style="flex:1;min-width:160px"></p><button id="sync" onclick="refresh()">Làm mới</button></div><div class="top row"><div><h1>Theo dõi hòa tan PVA</h1><p id="sub"></p></div><select class="push" id="pick" aria-label="Chọn mẫu"></select><button onclick="settings(false)">Thiết lập</button><button class="primary" onclick="settings(true)">＋ Mẫu mới</button></div>
-<div id="stats" class="stats"></div><div class="grid"><section class="card" id="entry"></section>
-<section class="card"><div class="row"><h2>Diễn biến theo thời gian</h2><select id="metric" class="push"><option value="m">Khối lượng (g)</option><option value="sr">SR (%)</option><option value="r">R</option><option value="v">vₘ (g/giờ)</option><option value="loss">Hao hụt biểu kiến (g)</option></select></div><div id="plot"></div><p><b style="color:#366fc2">● IPA</b>　<b style="color:#008477">● Nước cất</b>　 Thời gian ngâm tích lũy (phút)</p><hr><div id="advice"></div></section></div>
+<div id="stats" class="stats"></div><section class="card" id="shift"></section><div class="grid"><section class="card" id="entry"></section>
+<section class="card"><div class="row"><h2>Diễn biến theo thời gian</h2><select id="metric" class="push"><option value="m">Khối lượng (g)</option><option value="sr">SR (%)</option><option value="r">R</option><option value="v">vₘ (g/giờ)</option><option value="vp">vₘ tĩnh (g/giờ)</option><option value="loss">Hao hụt biểu kiến (g)</option></select></div><div id="plot"></div><p><b style="color:#366fc2">● IPA</b>　<b style="color:#008477">● Nước chủ động</b>　<b style="color:#b36408">● Ngâm tĩnh</b>　 Thời gian ngâm tích lũy (phút)</p><hr><div id="advice"></div></section></div>
 <section class="card"><div class="row"><h2>Nhật ký đo</h2><span class="tag" id="count"></span><select id="filter" class="push" aria-label="Lọc chu kỳ"></select><button onclick="csv()">↓ Xuất CSV</button></div><div class="scroll" id="log"></div></section>
 <p class="foot">Khi đổi thiết bị, hãy chờ thông báo đã đồng bộ rồi làm mới trên thiết bị còn lại. CSV chứa tất cả mốc của mẫu đang chọn.</p></main></div><dialog id="modal"></dialog><dialog id="guide" style="width:min(900px,96%)"><div class="row"><h2>Chu kỳ IPA – nước cất</h2><button class="push" onclick="guide.close()">Đóng</button></div>
 <p>Nhập m₀ sau khi rửa và sấy khô. Chu kỳ 1 dùng m_pre = m₀. Các chu kỳ sau cần cân lại trước khi ngâm. Thấm chất lỏng bám ngoài trước mỗi lần cân. Mỗi mốc chỉ nhập số phút ngâm tăng thêm, kể cả qua đêm. Không cộng thời gian thao tác.</p>
@@ -37,7 +38,7 @@ body{font-family:Inter,"Segoe UI",Arial,sans-serif}
 <p><b>R = (m_W − m_pre) / (m_IPA − m_pre).</b> R &gt; 1 khi khối lượng cao hơn sau ngâm IPA. R ≤ 0 khi khối lượng trở về hoặc thấp hơn m_pre.</p>
 <p><b>vₘ (g/giờ) = 60 × (m_W hiện tại − m_W trước) / Δt (phút)</b> cho hai lần cân nước liên tiếp trong cùng chu kỳ. Mốc nước đầu chưa có vₘ. Ngưỡng Excel 0,005 g mỗi 60 phút tương đương 0,005 g/giờ.</p>
 <p><b>m_min</b> là giá trị nhỏ nhất giữa m₀ và tất cả lần cân nước đến mốc đang xét. Hao hụt biểu kiến = max(0, m₀ − m_min). Chỉ số này không xác định riêng lượng PVA đã tan. Kết luận thông kênh dựa trên thử dòng.</p>
-<p>Chọn pha thực tế khi ghi. Nếu khác đề xuất, ghi lý do trong ghi chú. Khi đổi thiết lập, ứng dụng tính lại mọi đề xuất của mẫu đó.</p><hr><h2>Quy trình</h2><p>1. Cân trước ngâm → Ngâm IPA → Kiểm tra SR. Khi đạt mục tiêu, chuyển sang nước cất và siêu âm có gia nhiệt.</p><p>2. Cân và thử dòng. Dừng nếu mẫu hỏng hoặc kênh đã thông. Khi kênh chưa thông, kiểm tra thời gian, số lần cân, R và |vₘ|.</p><p>3. Nếu đủ cả bốn điều kiện, cân lại trước chu kỳ IPA mới. Nếu chưa đủ, tiếp tục pha nước.</p></dialog>
+<p>Chọn pha thực tế khi ghi. Nếu khác đề xuất, ghi lý do trong ghi chú. Khi đổi thiết lập, ứng dụng tính lại mọi đề xuất của mẫu đó.</p><hr><h2>Ngâm tĩnh qua đêm</h2><p>Ghi mốc nước cuối ngày trước khi chọn Kết thúc ngày. Sáng hôm sau chọn Bắt đầu ngày mới, kiểm tra hai giờ và ghi kết quả cân, thử dòng. Nếu mẫu còn nguyên và chưa thông, bắt đầu IPA mới với m_pre bằng khối lượng sáng. Chu kỳ tăng khi bạn ghi lần cân IPA đầu tiên.</p><p>Ngâm tĩnh tính vào tổng thời gian nước và m_min. R chỉ để theo dõi. vₘ tĩnh = (m sáng − m tối) / số giờ ngâm tĩnh. Không dùng ngâm tĩnh để xét điều kiện chuyển chu kỳ thông thường. Mốc nước cũ được giữ theo cách tính chủ động.</p><p>OVERNIGHT · qua đêm, AUTO · đủ điều kiện, MANUAL · chuyển thủ công, CLEARED · thông kênh, FAILURE · hư hỏng. Ghi thao tác gắn ghi chú vào mốc gần nhất mà không tăng thời gian ngâm.</p><hr><h2>Quy trình</h2><p>1. Cân trước ngâm → Ngâm IPA → Kiểm tra SR. Khi đạt mục tiêu, chuyển sang nước cất và siêu âm có gia nhiệt.</p><p>2. Cân và thử dòng. Dừng nếu mẫu hỏng hoặc kênh đã thông. Khi kênh chưa thông, kiểm tra thời gian, số lần cân, R và |vₘ|.</p><p>3. Nếu đủ cả bốn điều kiện, cân lại trước chu kỳ IPA mới. Nếu chưa đủ, tiếp tục pha nước.</p></dialog>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js" crossorigin="anonymous" integrity="sha384-FwcSWLQVADltHPNUvAcFYVAWQOxfo21+ooyn1d4/w2k41CctUzs4Fn9o3nO11RE7"></script>
 <script>
 const $=id=>document.getElementById(id), esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;').replaceAll('>','&gt;'), fmt=(n,d=3)=>n==null?'—':n.toLocaleString('vi-VN',{maximumFractionDigits:d,minimumFractionDigits:d}), num=x=>Number(String(x).replace(',','.'))
@@ -59,6 +60,7 @@ function save(){
  const ok=storeLocal()
  if(!uid){statusText(ok?'Chỉ lưu trên thiết bị':'Chưa lưu · Hãy sao lưu JSON');dirty=!ok;return}
  if(conflict)return
+ $('sync').textContent='Lưu ngay'
  statusText('Đang chờ đồng bộ…')
  clearTimeout(timer);timer=setTimeout(sync,700)
 }
@@ -135,24 +137,85 @@ async function leave(){
 window.addEventListener('online',()=>{if(dirty)sync()})
 window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=true}})
 window.addEventListener('keydown',e=>{if(ready&&(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();if(dirty&&uid)sync();else if(!uid)save()}})
+const night=x=>x?.p==='W'&&x.mode==='overnight'
+const stamp=(time=Date.now())=>{let d=new Date(time);return new Date(+d-d.getTimezoneOffset()*60000).toISOString().slice(0,16)}
+const showTime=t=>new Date(t).toLocaleString('vi-VN',{dateStyle:'short',timeStyle:'short'})
+function shiftPanel(){
+ let pending=a.overnight,done=last?.stop,can=last?.p==='W'&&!night(last)&&!done
+ let when=pending?'Bắt đầu lúc '+showTime(pending.from)+' · '+fmt(last.m,4)+' g':done?'Đã kết thúc xử lý':night(last)?'Đã cân sáng · Chu kỳ tiếp theo dùng khối lượng vừa cân.':can?'Dùng mốc nước số '+last.i+' làm lần cân cuối ngày.':'Ghi mốc nước chủ động cuối ngày trước khi ngâm tĩnh.'
+ $('shift').innerHTML='<div class="row"><div><b>'+(pending?'Đang ngâm tĩnh qua đêm':'Thời gian xử lý')+'</b><p>'+esc(when)+'</p></div><div class="row push">'+(last&&!pending?'<button onclick="handling()">Ghi thao tác</button>':'')+(pending?'<button onclick="cancelNight()">Hủy ngâm tĩnh</button><button class="primary" onclick="morning()">Bắt đầu ngày mới</button>':'<button class="evening" '+(can?'':'disabled')+' onclick="evening()">Kết thúc ngày</button>')+'</div></div><div class="durations">'+[['Nước chủ động',last?.active],['Ngâm tĩnh',last?.passive],['IPA + nước chủ động',last?.processed]].map(([k,v])=>'<span>'+k+' <b>'+fmt(v||0,0)+' phút</b></span>').join('')+'</div>'
+ if(pending){
+ $('entry').innerHTML='<h2>Ngâm tĩnh trong nước cất</h2><div class="hint amber">Đã tạm dừng xét chuyển chu kỳ</div><br><p>'+esc(pending.note)+'</p><hr><p>Sáng mai, chọn <b>Bắt đầu ngày mới</b>, nhập khối lượng sau khi thấm nước và kết quả thử dòng. Thời gian ngâm tĩnh sẽ được cộng khi xác nhận.</p>'
+ $('advice').innerHTML='<b>Mốc cuối ngày · '+fmt(last.m,4)+' g</b><p>Không dùng R hoặc tốc độ thay đổi khối lượng qua đêm để quyết định chuyển chu kỳ.</p>'
+ }
+}
+function popup(title,body,label,submit){
+ let box=$('modal')
+ box.innerHTML='<h2>'+title+'</h2><form id="shiftForm"><div class="fields">'+body+'</div><div class="row"><button type="button" onclick="modal.close()">Đóng</button><button class="primary push">'+label+'</button></div></form>'
+ $('shiftForm').onsubmit=e=>{e.preventDefault();if(submit(read(e.target))===false)return;box.close();render()}
+ box.showModal()
+}
+function evening(){
+ if(a.overnight||last?.p!=='W'||night(last)||last.stop)return
+ if(a.draft&&['dt','m','temp','pre','note'].some(k=>a.draft[k])||+a.draft?.st>0)return alert('Có mốc nhập dở. Hãy ghi nhận hoặc xóa nội dung đang nhập trước khi kết thúc ngày.')
+ popup('Kết thúc ngày','<p class="wide">Dùng mốc nước '+last.i+' ('+fmt(last.m,4)+' g) làm lần cân cuối ngày. Nếu vừa cân lại, hãy đóng và ghi mốc mới trước.</p><label class="wide">Bắt đầu ngâm tĩnh<input type="datetime-local" name="from" value="'+stamp()+'" max="'+stamp()+'" required></label><label class="wide">Ghi chú<input name="note" value="Ngâm nước cất tĩnh qua đêm, không gia nhiệt, không siêu âm."></label>','Bắt đầu ngâm tĩnh',o=>{
+ const from=Date.parse(o.from)
+ if(!(from>0&&from<=Date.now())){alert('Kiểm tra giờ bắt đầu.');return false}
+ a.overnight={from,note:o.note}
+ })
+}
+function cancelNight(){
+ if(confirm('Hủy trạng thái ngâm tĩnh? Các mốc đã cân vẫn được giữ.')){delete a.overnight;render()}
+}
+function morning(){
+ const pending=a.overnight
+ if(!pending)return
+ popup('Bắt đầu ngày mới','<p class="wide">Khối lượng tối qua '+fmt(last.m,4)+' g. Cân và thử dòng trước khi ngâm IPA.</p><label class="wide">Bắt đầu ngâm tĩnh<input name="from" type="datetime-local" value="'+stamp(pending.from)+'" required></label><label class="wide">Kết thúc ngâm tĩnh<input name="end" type="datetime-local" value="'+stamp()+'" required></label><p class="wide" id="elapsed"></p>'+field('m','Khối lượng sáng (g)')+field('temp','Nhiệt độ (°C)','','decimal',true)+'<label class="wide">Kết quả thử dòng<select name="st" required><option value="">Chọn kết quả</option>'+states.slice(1).map((s,i)=>'<option value="'+(i+1)+'">'+s+'</option>').join('')+'</select></label><label class="wide">Ghi chú buổi sáng<input name="note" placeholder="Quan sát kênh, thử dòng…"></label><p class="wide" id="outcome">Nếu còn tắc hoặc chỉ thông một phần, dùng lần cân này làm m_pre cho chu kỳ IPA mới.</p>','Ghi mốc sáng',o=>{
+ let from=Date.parse(o.from),end=Date.parse(o.end),dt=(end-from)/60000
+ if(!(from>0&&dt>0&&end<=Date.now()&&o.m>0&&+o.st>=1)){alert('Kiểm tra thời gian thực tế, khối lượng và kết quả thử dòng.');return false}
+ const row={p:'W',mode:'overnight',from,end,dt,m:o.m,temp:o.temp,st:+o.st,note:[pending.note,'Kết thúc ngâm tĩnh.',o.note].filter(Boolean).join(' '),at:new Date().toLocaleString('vi-VN')}
+ const b={...a,rows:[...a.rows,row]};delete b.overnight
+ if(!valid(b)){alert('Không thể ghi. Hãy kiểm tra lại số đo.');return false}
+ delete b.overnight;delete b.draft;db.list[db.a]=b
+ })
+ let f=$('shiftForm')
+ f.oninput=()=>{
+ let t=(Date.parse(f.elements.end.value)-Date.parse(f.elements.from.value))/60000
+ $('elapsed').textContent=t>0?Math.floor(t/60)+' giờ '+(t%60)+' phút · '+t+' phút ngâm tĩnh':'Giờ kết thúc phải sau giờ bắt đầu.'
+ $('outcome').textContent=+f.elements.st.value>=3?'Dừng xử lý sau khi ghi mốc.':'Nếu kênh chưa thông và còn nguyên vẹn, dùng m sáng làm m_pre cho chu kỳ IPA mới.'
+ };f.oninput()
+}
+function handling(){
+ popup('Ghi thao tác','<p class="wide">Gắn vào mốc '+last.i+'. Thời gian thao tác không cộng vào thời gian ngâm hoặc số lần cân.</p><label class="wide">Thao tác<input name="note" required placeholder="Chụp ảnh, thay nước, kiểm tra…"></label>','Lưu ghi chú',o=>{
+ const x=a.rows.at(-1)
+ x.handling=[x.handling,new Date().toLocaleString('vi-VN')+' · '+o.note].filter(Boolean).join(' / ')
+ })
+}
 function calc(a){
+ let active=0,passive=0,priorNext,prevNight=false
  let j=0,pre,ipa,water=0,alcohol=0,w=0,n=0,prev,min=a.m0
  return a.rows.map((x,i)=>{
  let I=x.p==='I',start=I&&(!i||a.rows[i-1].p==='W')
  if(start){j++;pre=j===1?a.m0:x.pre;w=n=0;prev=null}
- let v=null,r=null
- if(I){alcohol+=x.dt;ipa=x.m}else{water+=x.dt;w+=x.dt;n++;min=Math.min(min,x.m);if(prev!=null)v=60*(x.m-prev)/x.dt;prev=x.m;if(ipa>pre)r=(x.m-pre)/(ipa-pre)}
+ let v=null,r=null,vp=null,overnight=night(x)
+ if(I){alcohol+=x.dt;ipa=x.m}else{water+=x.dt;min=Math.min(min,x.m)
+ if(overnight){passive+=x.dt;vp=60*(x.m-a.rows[i-1].m)/x.dt;prev=null}
+ else{active+=x.dt;w+=x.dt;n++;if(prev!=null)v=60*(x.m-prev)/x.dt;prev=x.m}
+ if(ipa>pre)r=(x.m-pre)/(ipa-pre)}
  let load=ipa-pre,sr=100*load/pre,loss=Math.max(0,a.m0-min),stop=x.st>=3,checks=I?[[a.s!=null&&sr+1e-10>=a.s,'SR ≥ '+(a.s??'?')+'%']]:[[w>=a.t,w+' / '+a.t+' phút'],[n>=a.n,n+' / '+a.n+' lần cân'],[r!=null&&r<=a.r+1e-10,'R ≤ '+a.r],[v!=null&&Math.abs(v)<=a.v+1e-10,'|vₘ| ≤ '+a.v+' g/giờ']]
  let next=I?'I':'W',msg
  if(x.st>=4)msg='Dừng xử lý · '+states[x.st]
  else if(x.st===3)msg='Dừng xử lý · Kiểm tra dòng qua kênh'
+ else if(overnight){next='I';msg='Bắt đầu IPA · Chu kỳ '+(j+1)+' · m_pre = '+fmt(x.m,4)+' g'}
  else if(load<=0)msg='Kiểm tra lại cân · Δm IPA ≤ 0'
  else if(I){if(a.s==null)msg='Chưa đặt SR mục tiêu'
  else if(checks[0][0]){msg='Chuyển sang nước cất';next='W'}else msg='Tiếp tục ngâm IPA'}
  else if(!x.st)msg='Cần thử dòng trước khi quyết định'
  else if(checks.every(c=>c[0])){msg='Cân lại trước chu kỳ IPA mới';next='I'}
  else msg='Tiếp tục pha nước'+(r>1?' · R > 1':r>a.r+1e-10?' · R còn cao':v==null?' · Cần thêm lần cân':Math.abs(v)>a.v+1e-10?v<0?' · Khối lượng đang giảm':' · Khối lượng đang tăng':'')
- return {...x,i:i+1,j,pre,ipa,load,sr,r,v,min,loss,w,n,water,alcohol,total:water+alcohol,msg,next,checks,stop,start}
+ let reason=stop?(x.st===3?'CLEARED':'FAILURE'):overnight?'OVERNIGHT':x.reason||(start&&i?(prevNight?'OVERNIGHT':priorNext==='I'?'AUTO':'MANUAL'):'')
+ priorNext=next;prevNight=overnight
+ return {...x,reason,active,passive,processed:active+alcohol,vp,beginAt:overnight?showTime(x.from):'',endAt:overnight?showTime(x.end):'',i:i+1,j,pre,ipa,load,sr,r,v,min,loss,w,n,water,alcohol,total:water+alcohol,msg,next,checks,stop,start}
  })}
 function field(k,title,val='',type='decimal',optional=false){return '<label>'+title+'<input name="'+k+'" '+(type==='decimal'?'inputmode="decimal" pattern="[0-9]+([.,][0-9]+)?"':'type="'+type+'"')+' value="'+esc(val)+'" '+(optional?'':'required')+'></label>'}
 function read(f){let o=Object.fromEntries(new FormData(f));for(let el of f.querySelectorAll('[inputmode]'))o[el.name]=el.value===''?null:num(el.value);return o}
@@ -162,25 +225,31 @@ function settings(fresh){
  $('config').onsubmit=e=>{e.preventDefault();let o=read(e.target);o.name=o.name.trim()
  if(!o.name||db.list.some(q=>q.name===o.name&&(fresh||q!==a)))return alert('Cần mã mẫu riêng.')
  if(!valid({...b,...o}))return alert('Kiểm tra thông số dương và số lần cân nguyên ≥ 2.')
- if(fresh)delete b.draft;if(fresh)db.a=db.list.push({...b,...o})-1;else Object.assign(a,o)
+ if(fresh){delete b.draft;delete b.overnight;}if(fresh)db.a=db.list.push({...b,...o})-1;else Object.assign(a,o)
  $('modal').close();render()}
  $('modal').showModal()}
 function valid(b){
  const pos=x=>Number.isFinite(x)&&x>0
- return typeof b.name==='string'&&typeof b.mat==='string'&&[b.len,b.dia,b.pva].every(x=>x===null||pos(x))&&(pos(b.m0)||b.m0===null&&!b.rows.length)&&(b.s===null||pos(b.s))&&[b.r,b.v,b.t].every(x=>Number.isFinite(x)&&x>=0)&&Number.isInteger(b.n)&&b.n>=2&&Array.isArray(b.rows)&&b.rows.every((x,i)=>['I','W'].includes(x.p)&&pos(x.m)&&pos(x.dt)&&(i||x.p==='I')&&(!(i&&x.p==='I'&&b.rows[i-1].p==='W')||pos(x.pre))&&Number.isInteger(x.st)&&states[x.st]&&(x.st<3||i===b.rows.length-1)&&(x.temp==null||Number.isFinite(x.temp))&&typeof x.note==='string')
+ return typeof b.name==='string'&&typeof b.mat==='string'&&[b.len,b.dia,b.pva].every(x=>x===null||pos(x))&&(pos(b.m0)||b.m0===null&&!b.rows.length)&&(b.s===null||pos(b.s))&&[b.r,b.v,b.t].every(x=>Number.isFinite(x)&&x>=0)&&Number.isInteger(b.n)&&b.n>=2&&Array.isArray(b.rows)&&(!b.overnight||(Number.isFinite(b.overnight.from)&&b.rows.at(-1)?.p==='W'&&!night(b.rows.at(-1))&&b.rows.at(-1).st<3))&&b.rows.every((x,i)=>(!night(x)||(i>0&&b.rows[i-1].p==='W'&&!night(b.rows[i-1])&&x.st>=1&&Number.isFinite(x.from)&&Number.isFinite(x.end)&&x.end-x.from===x.dt*60000))&&['I','W'].includes(x.p)&&pos(x.m)&&pos(x.dt)&&(i||x.p==='I')&&(!(i&&x.p==='I'&&b.rows[i-1].p==='W')||pos(x.pre))&&Number.isInteger(x.st)&&states[x.st]&&(x.st<3||i===b.rows.length-1)&&(x.temp==null||Number.isFinite(x.temp))&&typeof x.note==='string')
 }
 function entry(i=data.length){
  let edit=i<data.length,x=a.rows[i]||{},pr=data[i-1],p=x.p||pr?.next||'I',box=edit?$('modal'):$('entry')
+ if(a.overnight&&!edit)return
  if(!edit&&last?.stop){box.innerHTML='<h2>Đã kết thúc xử lý</h2><div class="hint '+(last.st>3?'bad':'')+'">'+last.msg+'</div><hr><p>Ghi kết quả kiểm tra dòng hoặc mô tả hư hỏng trong ghi chú của mốc cuối.</p><br><button onclick="entry('+(i-1)+')">Cập nhật mốc cuối</button>';return}
- box.innerHTML='<div class="row"><h2>'+(edit?'Sửa mốc ':'Ghi mốc ')+(i+1)+'</h2><span class="push tag" id="'+(edit?'ec':'nc')+'"></span></div><form><div class="fields"><label>Pha thực tế<select name="p"><option value="I">IPA</option>'+(i?'<option value="W">Nước cất</option>':'')+'</select></label>'+field('dt','Thời gian thêm (phút)',x.dt)+'<div class="wide pre"></div>'+field('m','Khối lượng sau ngâm (g)',x.m)+field('temp','Nhiệt độ (°C) · tùy chọn',x.temp,'decimal',true)+'<label class="wide">Tình trạng kênh<select name="st">'+states.map((s,k)=>'<option value="'+k+'">'+s+'</option>').join('')+'</select></label><label class="wide">Ghi chú<input name="note" placeholder="Siêu âm, thử dòng, quan sát…" value="'+esc(x.note)+'"></label></div><p class="tip"></p><br><div class="row">'+(edit?'<button type="button" onclick="modal.close()">Hủy</button>':'')+'<button style="flex:1" class="primary">'+(edit?'Lưu thay đổi':'＋ Ghi nhận mốc đo')+'</button></div></form>'
- let f=box.querySelector('form'),phase=f.elements.p;phase.value=p;phase.disabled=edit;f.elements.st.value=x.st??0
+ box.innerHTML='<div class="row"><h2>'+(edit?'Sửa mốc ':'Ghi mốc ')+(i+1)+'</h2><span class="push tag" id="'+(edit?'ec':'nc')+'"></span></div><form><div class="fields"><label>Pha thực tế<select name="p"><option value="I">IPA</option>'+(i?'<option value="W">' + (night(x)?'Ngâm tĩnh':'Nước chủ động') + '</option>':'')+'</select></label>'+field('dt','Thời gian thêm (phút)',x.dt)+'<div class="wide pre"></div>'+field('m','Khối lượng sau ngâm (g)',x.m)+field('temp','Nhiệt độ (°C) · tùy chọn',x.temp,'decimal',true)+'<label class="wide">Tình trạng kênh<select name="st">'+states.map((s,k)=>'<option value="'+k+'">'+s+'</option>').join('')+'</select></label><label class="wide">Ghi chú<input name="note" placeholder="Siêu âm, thử dòng, quan sát…" value="'+esc(x.note)+'"></label></div><p class="tip"></p><br><div class="row">'+(edit?'<button type="button" onclick="modal.close()">Hủy</button>':'')+'<button style="flex:1" class="primary">'+(edit?'Lưu thay đổi':'＋ Ghi nhận mốc đo')+'</button></div></form>'
+ let f=box.querySelector('form'),phase=f.elements.p;phase.value=p;phase.disabled=edit;
+ if(night(x)){f.elements.dt.readOnly=true;f.elements.st.options[0].disabled=true}
+ f.elements.st.value=x.st??0
  function update(){
  let I=phase.value==='I',start=I&&pr?.p==='W'
  box.querySelector('.tag').textContent='Chu kỳ '+((pr?.j||1)+Number(start))
- box.querySelector('.pre').innerHTML=!i&&!a.m0?field('m0','Khối lượng khô trước ngâm m₀ (g)'):start?field('pre','Cân trước chu kỳ mới · m_pre (g)',x.pre):'<p>m_pre = '+fmt(pr?.pre??a.m0,4)+' g'+(!I?'　·　m_IPA = '+fmt(pr.ipa,4)+' g':'')+'</p>'
+ box.querySelector('.pre').innerHTML=!i&&!a.m0?field('m0','Khối lượng khô trước ngâm m₀ (g)'):start?field('pre','Cân trước chu kỳ mới · m_pre (g)',x.pre??(night(pr)?pr.m:'')):'<p>m_pre = '+fmt(pr?.pre??a.m0,4)+' g'+(!I?'　·　m_IPA = '+fmt(pr.ipa,4)+' g':'')+'</p>'
  box.querySelector('.tip').textContent=(pr&&phase.value!==pr.next?'Pha khác đề xuất. Hãy ghi lý do. ':'')+(I?'Thấm IPA bám ngoài trước khi cân.':'Thấm nước bám ngoài, cân và thử dòng.')
  }
  phase.onchange=update;update()
+ if(night(pr)&&!edit)box.querySelector('.tip').textContent='Mốc sáng đã điền vào m_pre. Nhập thời gian và khối lượng sau ngâm IPA.'
+ if(night(x))box.querySelector('.tip').textContent='Mốc ngâm tĩnh. Thời lượng tính từ giờ bắt đầu và kết thúc.'
+ 
  if(!edit){
  const d=a.draft
  if(d&&d.index===i){
@@ -191,7 +260,10 @@ function entry(i=data.length){
  f.oninput=ev=>{if(ev.target!==phase)draft()}
  f.onchange=draft
  }
- f.onsubmit=e=>{e.preventDefault();let o=read(f);o.p=phase.value;o.st=+o.st;o.at=x.at??(edit?'':new Date().toLocaleString('vi-VN'));let b={...a,m0:o.m0??a.m0,rows:a.rows.slice()};delete o.m0;b.rows[i]=o
+ f.onsubmit=e=>{e.preventDefault();let o={...x,...read(f)};o.p=phase.value;o.st=+o.st;o.at=x.at??(edit?'':new Date().toLocaleString('vi-VN'));let b={...a,m0:o.m0??a.m0,rows:a.rows.slice()};delete o.m0;b.rows[i]=o
+ if(!edit&&o.p==='I'&&pr?.p==='W')o.reason=night(pr)?'OVERNIGHT':pr.next==='I'?'AUTO':'MANUAL'
+ if(night(x)&&b.rows[i+1]?.p==='I'&&b.rows[i+1].pre===x.m&&o.m!==x.m&&confirm('Cập nhật cả m_pre của chu kỳ sau theo lần cân sáng vừa sửa?'))b.rows[i+1]={...b.rows[i+1],pre:o.m}
+ if(edit&&a.overnight&&i===data.length-1&&o.st>=3)return alert('Hãy hủy ngâm tĩnh trước khi sửa mốc cuối thành trạng thái dừng.')
  if(!valid(b))return alert('Thời gian và khối lượng phải lớn hơn 0. Trạng thái dừng chỉ hợp lệ ở mốc cuối.')
  if(!edit&&pr&&o.p!==pr.next&&!confirm('Pha khác đề xuất. Xác nhận lưu theo thực nghiệm?'))return
  if(!edit)delete b.draft;db.list[db.a]=b;if(edit)$('modal').close();render()}
@@ -202,16 +274,16 @@ function render(){
  $('pick').innerHTML=db.list.map((b,i)=>'<option value="'+i+'">'+esc(b.name)+'</option>').join('');$('pick').value=db.a
  $('sub').textContent=a.mat+' · m₀ '+fmt(a.m0,4)+' g · SR mục tiêu '+(a.s==null?'chưa đặt':a.s+'%')
  $('stats').innerHTML=[['Chu kỳ',last?.j||1],['Tổng ngâm (phút)',last?.total||0],['IPA (phút)',last?.alcohol||0],['Nước cất (phút)',last?.water||0],['Khối lượng (g)',fmt(last?.m??a.m0,4)]].map(([k,v])=>'<div><small>'+k+'</small><b>'+v+'</b></div>').join('')
- $('advice').innerHTML=last?'<div class="row"><b>SR '+fmt(last.sr,3)+'%</b>　 R '+fmt(last.r,4)+'　 vₘ '+fmt(last.v,6)+' g/giờ</div><div class="hint '+(last.st>3||last.load<=0?'bad':'')+'">'+last.msg+'<p>Mốc '+last.i+' · '+states[last.st]+' · '+last.w+' phút trong nước ở chu kỳ này</p></div>'+(last.stop?'':'<div class="checks">'+last.checks.map(([ok,t])=>'<span class="check '+(ok?'ok':'')+'">'+(ok?'✓ ':'○ ')+t+'</span>').join('')+'</div>'):'<h2>Bắt đầu chu kỳ 1</h2><p>Nhập khối lượng khô và lần cân sau IPA đầu tiên. Dùng Thiết lập để kiểm tra thông số sợi và đặt SR mục tiêu.</p>'
+ $('advice').innerHTML=last?'<div class="row"><b>SR '+fmt(last.sr,3)+'%</b>　 R '+fmt(last.r,4)+(night(last)?'　 vₘ tĩnh ':'　 vₘ ')+fmt(night(last)?last.vp:last.v,6)+' g/giờ</div><div class="hint '+(last.st>3||last.load<=0?'bad':'')+'">'+last.msg+'<p>Mốc '+last.i+' · '+states[last.st]+' · '+last.w+' phút nước chủ động trong chu kỳ</p></div>'+(last.stop||night(last)?'':'<div class="checks">'+last.checks.map(([ok,t])=>'<span class="check '+(ok?'ok':'')+'">'+(ok?'✓ ':'○ ')+t+'</span>').join('')+'</div>'):'<h2>Bắt đầu chu kỳ 1</h2><p>Nhập khối lượng khô và lần cân sau IPA đầu tiên. Dùng Thiết lập để kiểm tra thông số sợi và đặt SR mục tiêu.</p>'
  $('filter').innerHTML='<option value="">Tất cả chu kỳ</option>'+Array.from({length:last?.j||0},(_,i)=>'<option value="'+(i+1)+'">Chu kỳ '+(i+1)+'</option>').join('')
- entry();chart();table()
+ entry();chart();table();shiftPanel()
 }
-function undo(){if(confirm('Xóa mốc cuối và tính lại kết quả?')){delete a.draft;a.rows.pop();render()}}
-const columns={'Mốc':'i','Chu kỳ':'j','Pha':'p','Δt (phút)':'dt','m (g)':'m','SR (%)':'sr','R':'r','vₘ (g/giờ)':'v','Kênh':'st','Đề xuất':'msg','Nước CK (phút)':'w','Lần cân nước':'n','m_pre (g)':'pre','m_IPA (g)':'ipa','Δm IPA (g)':'load','m_min (g)':'min','Hao hụt biểu kiến (g)':'loss','Tổng IPA (phút)':'alcohol','Tổng nước (phút)':'water','Tổng (phút)':'total','°C':'temp','Ghi chú':'note','Thời điểm nhập':'at'}
-function cells(x){return Object.values(columns).map(k=>k==='p'?x.p==='I'?'IPA':'Nước':k==='st'?states[x.st]:x[k]??'')}
+function undo(){if(confirm('Xóa mốc cuối và tính lại kết quả?')){delete a.draft;let removed=a.rows.pop();if(night(removed))a.overnight={from:removed.from,note:removed.note.split("Kết thúc ngâm tĩnh.")[0]};render()}}
+const columns={'Mốc':'i','Chu kỳ':'j','Pha':'p','Δt (phút)':'dt','m (g)':'m','SR (%)':'sr','R':'r','vₘ (g/giờ)':'v','Kênh':'st','Đề xuất':'msg','Lý do':'reason','vₘ tĩnh (g/giờ)':'vp','Bắt đầu ngâm tĩnh':'beginAt','Kết thúc ngâm tĩnh':'endAt','Thao tác':'handling','Tổng nước chủ động (phút)':'active','Tổng ngâm tĩnh (phút)':'passive','IPA + nước chủ động (phút)':'processed','Nước chủ động CK (phút)':'w','Lần cân nước chủ động':'n','m_pre (g)':'pre','m_IPA (g)':'ipa','Δm IPA (g)':'load','m_min (g)':'min','Hao hụt biểu kiến (g)':'loss','Tổng IPA (phút)':'alcohol','Tổng nước (phút)':'water','Tổng (phút)':'total','°C':'temp','Ghi chú':'note','Thời điểm nhập':'at'}
+function cells(x){return Object.values(columns).map(k=>k==='p'?x.p==='I'?'IPA':night(x)?'Ngâm tĩnh':'Nước chủ động':k==='st'?states[x.st]:x[k]??'')}
 function table(){
  let rows=data.filter(x=>!$('filter').value||x.j==$('filter').value);$('count').textContent=rows.length+' mốc'
- $('log').innerHTML=!rows.length?'<div class="empty">Các lần cân sẽ xuất hiện ở đây, mới nhất ở trên.</div>':'<table><thead><tr><th></th>'+Object.keys(columns).map(k=>'<th>'+k+'</th>').join('')+'</tr></thead><tbody>'+rows.reverse().map(x=>'<tr><td><button onclick="entry('+(x.i-1)+')">Sửa</button> '+(x===last?'<button onclick="undo()">Xóa</button>':'')+'</td>'+cells(x).map((v,i)=>'<td>'+(i===2?'<span class="tag '+(x.p==='I'?'blue':'')+'">'+v+'</span>':typeof v==='number'?v.toLocaleString('vi-VN',{maximumFractionDigits:7}):esc(v)||'—')+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+ $('log').innerHTML=!rows.length?'<div class="empty">Các lần cân sẽ xuất hiện ở đây, mới nhất ở trên.</div>':'<table><thead><tr><th></th>'+Object.keys(columns).map(k=>'<th>'+k+'</th>').join('')+'</tr></thead><tbody>'+rows.reverse().map(x=>'<tr><td><button onclick="entry('+(x.i-1)+')">Sửa</button> '+(x===last&&!a.overnight?'<button onclick="undo()">Xóa</button>':'')+'</td>'+cells(x).map((v,i)=>'<td>'+(i===2?'<span class="tag '+(x.p==='I'?'blue':night(x)?'amber':'')+'">'+v+'</span>':typeof v==='number'?v.toLocaleString('vi-VN',{maximumFractionDigits:7}):esc(v)||'—')+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
 }
 function chart(){
  let k=$('metric').value,pts=data.filter(x=>x[k]!=null&&(k!=='sr'||x.p==='I'))
@@ -225,7 +297,7 @@ function chart(){
  let y=191-i*169/4
  s+='<path stroke="#e1e9ed" d="M83 '+y+'H573"/><text x="75" y="'+(y+4)+'" text-anchor="end">'+(pts.length?fmt(lo+i*(hi-lo)/4,k==='v'?6:4):'')+'</text><text x="'+X(max*i/4)+'" y="215" text-anchor="middle">'+fmt(max*i/4,1)+'</text>'}
  if(pts.length)for(let t of targets)s+='<path stroke="#de903b" stroke-dasharray="5 5" d="M83 '+Y(t)+'H573"/>'
- pts.forEach((x,i)=>{let prev=pts[i-1],c=x.p==='I'?'#366fc2':x.p==='W'?'#008477':'#677f90'
+ pts.forEach((x,i)=>{let prev=pts[i-1],c=night(x)?'#d88516':x.p==='I'?'#366fc2':x.p==='W'?'#008477':'#677f90'
  if(prev&&(['m','loss'].includes(k)||prev.j===x.j))s+='<path stroke="'+c+'" stroke-width="2.4" d="M'+X(prev.total)+' '+Y(prev[k])+'L'+X(x.total)+' '+Y(x[k])+'"/>'
  s+='<circle cx="'+X(x.total)+'" cy="'+Y(x[k])+'" r="4.8" fill="'+c+'" stroke="white"><title>Mốc '+x.i+' · '+x.total+' phút · '+fmt(x[k],7)+'</title></circle>'})
  if(!pts.length)s+='<text x="325" y="96" text-anchor="middle" font-size="16">Chưa có số đo cho chỉ số này</text>'
