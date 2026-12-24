@@ -30,7 +30,7 @@ body{font-family:Inter,"Segoe UI",Arial,sans-serif}
 <div id="lab" hidden><header><nav><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#50ddc2" stroke-width="3"><path d="M5 5H23a5 5 0 0 1 0 10H9a5 5 0 0 0 0 10h18"/><circle cx="5" cy="5" r="2"/><circle cx="27" cy="25" r="2"/></svg><strong>PVA LAB</strong><small id="saved"></small><button class="push" onclick="guide.showModal()">Quy trình & công thức</button><button onclick="file.click()">Nhập JSON / HTML</button><input hidden type="file" id="file" accept=".json,.html"><button onclick="download('PVA-backup.json',JSON.stringify(db,null,2))">Sao lưu JSON</button><button id="exit" onclick="leave()">Đăng xuất</button></nav></header>
 <main><div class="row card" style="margin:16px 0;padding:12px 16px"><b id="account"></b><p id="info" style="flex:1;min-width:160px"></p><button id="sync" onclick="refresh()">Làm mới</button></div><div class="top row"><div><h1>Theo dõi hòa tan PVA</h1><p id="sub"></p></div><select class="push" id="pick" aria-label="Chọn mẫu"></select><button onclick="settings(false)">Thiết lập</button><button class="primary" onclick="settings(true)">＋ Mẫu mới</button></div>
 <div id="stats" class="stats"></div><section class="card" id="shift"></section><div class="grid"><section class="card" id="entry"></section>
-<section class="card"><div class="row"><h2>Diễn biến theo thời gian</h2><select id="metric" class="push"><option value="m">Khối lượng (g)</option><option value="sr">SR (%)</option><option value="r">R</option><option value="v">vₘ (g/giờ)</option><option value="vp">vₘ tĩnh (g/giờ)</option><option value="loss">Hao hụt biểu kiến (g)</option></select></div><div id="plot"></div><p><b id="ipaLegend" style="color:#366fc2">● IPA</b>　<b style="color:#008477">● Nước chủ động</b>　<b style="color:#b36408">● Ngâm tĩnh</b>　 Thời gian ngâm tích lũy (phút)</p><hr><div id="advice"></div></section></div>
+<section class="card"><div class="row"><h2>Diễn biến theo thời gian</h2><select id="metric" class="push"><option value="m">Khối lượng (g)</option><option value="sr">SR (%)</option><option value="r">R</option><option value="v">vₘ (g/giờ)</option><option value="vp">vₘ tĩnh (g/giờ)</option><option value="instant">Hao hụt tại thời điểm quan sát (g)</option><option value="loss">Hao hụt biểu kiến (g)</option></select></div><div id="plot"></div><p><b id="ipaLegend" style="color:#366fc2">● IPA</b>　<b style="color:#008477">● Nước chủ động</b>　<b style="color:#b36408">● Ngâm tĩnh</b>　 Thời gian ngâm tích lũy (phút)</p><hr><div id="advice"></div></section></div>
 <section class="card"><div class="row"><h2>Nhật ký đo</h2><span class="tag" id="count"></span><select id="filter" class="push" aria-label="Lọc chu kỳ"></select><button onclick="csv()">↓ Xuất CSV</button></div><div class="scroll" id="log"></div></section>
 <p class="foot">Khi đổi thiết bị, hãy chờ thông báo đã đồng bộ rồi làm mới trên thiết bị còn lại. CSV chứa tất cả mốc của mẫu đang chọn.</p></main></div><dialog id="modal"></dialog><dialog id="guide" style="width:min(900px,96%)"><div class="row"><h2>Quy trình thí nghiệm</h2><button class="push" onclick="guide.close()">Đóng</button></div>
 <h2>Water Pure · Đối chứng</h2><p>Chọn Water Pure khi tạo mẫu hoặc ở mốc đầu. Dùng nước từ đầu đến cuối, kể cả sau khi ngâm tĩnh qua đêm. SR và R không áp dụng. Dừng khi thử dòng xác nhận kênh thông hoặc mẫu bị hư hỏng.</p><hr><h2>IPA – nước cất</h2><p>Nhập m₀ sau khi rửa và sấy khô. Chu kỳ 1 dùng m_pre = m₀. Các chu kỳ sau cần cân lại trước khi ngâm. Thấm chất lỏng bám ngoài trước mỗi lần cân. Mỗi mốc chỉ nhập số phút ngâm tăng thêm, kể cả qua đêm. Không cộng thời gian thao tác.</p>
@@ -218,7 +218,7 @@ function calc(a){
  else msg='Tiếp tục pha nước'+(r>1?' · R > 1':r>a.r+1e-10?' · R còn cao':v==null?' · Cần thêm lần cân':Math.abs(v)>a.v+1e-10?v<0?' · Khối lượng đang giảm':' · Khối lượng đang tăng':'')
  let reason=stop?(x.st===3?'CLEARED':'FAILURE'):overnight?'OVERNIGHT':x.reason||(start&&i?(prevNight?'OVERNIGHT':priorNext==='I'?'AUTO':'MANUAL'):'')
  priorNext=next;prevNight=overnight
- return {...x,reason,active,passive,processed:active+alcohol,vp,beginAt:overnight?showTime(x.from):'',endAt:overnight?showTime(x.end):'',i:i+1,j,pre,ipa,load,sr,r,v,min,loss,w,n,water,alcohol,total:water+alcohol,msg,next,checks,stop,start}
+ return {...x,instant:a.m0-x.m,reason,active,passive,processed:active+alcohol,vp,beginAt:overnight?showTime(x.from):'',endAt:overnight?showTime(x.end):'',i:i+1,j,pre,ipa,load,sr,r,v,min,loss,w,n,water,alcohol,total:water+alcohol,msg,next,checks,stop,start}
  })}
 function field(k,title,val='',type='decimal',optional=false){return '<label>'+title+'<input name="'+k+'" '+(type==='decimal'?'inputmode="decimal" pattern="[0-9]+([.,][0-9]+)?"':'type="'+type+'"')+' value="'+esc(val)+'" '+(optional?'':'required')+'></label>'}
 function read(f){let o=Object.fromEntries(new FormData(f));for(let el of f.querySelectorAll('[inputmode]'))o[el.name]=el.value===''?null:num(el.value);return o}
@@ -317,7 +317,7 @@ function table(){
 }
 function chart(){
  let k=$('metric').value,pts=data.filter(x=>x[k]!=null&&(k!=='sr'||x.p==='I'))
- if(k==='m'&&a.m0)pts.unshift({m:a.m0,total:0,p:'B',i:0})
+ if((k==='m'||k==='instant')&&a.m0)pts.unshift({m:a.m0,instant:0,total:0,p:'B',i:0})
  let targets=({sr:[a.s],v:[a.v,-a.v],r:[a.r]})[k]?.filter(x=>x!=null)||[]
  let vals=pts.map(x=>x[k]).concat(targets),lo=Math.min(...vals),hi=Math.max(...vals),pad=(hi-lo)*.14||.001
  if(!pts.length){lo=0;hi=1;pad=0}
@@ -326,12 +326,13 @@ function chart(){
  for(let i=0;i<=4;i++){
  let y=191-i*169/4
  s+='<path stroke="#e1e9ed" d="M83 '+y+'H573"/><text x="75" y="'+(y+4)+'" text-anchor="end">'+(pts.length?fmt(lo+i*(hi-lo)/4,k==='v'?6:4):'')+'</text><text x="'+X(max*i/4)+'" y="215" text-anchor="middle">'+fmt(max*i/4,1)+'</text>'}
+ if(k==='instant'&&pts.length)s+='<path stroke="#758c9e" stroke-dasharray="4 4" d="M83 '+Y(0)+'H573"/>'
  if(pts.length)for(let t of targets)s+='<path stroke="#de903b" stroke-dasharray="5 5" d="M83 '+Y(t)+'H573"/>'
  pts.forEach((x,i)=>{let prev=pts[i-1],c=night(x)?'#d88516':x.p==='I'?'#366fc2':x.p==='W'?'#008477':'#677f90'
- if(prev&&(['m','loss'].includes(k)||prev.j===x.j))s+='<path stroke="'+c+'" stroke-width="2.4" d="M'+X(prev.total)+' '+Y(prev[k])+'L'+X(x.total)+' '+Y(x[k])+'"/>'
+ if(prev&&(['m','loss','instant'].includes(k)||prev.j===x.j))s+='<path stroke="'+c+'" stroke-width="2.4" d="M'+X(prev.total)+' '+Y(prev[k])+'L'+X(x.total)+' '+Y(x[k])+'"/>'
  s+='<circle cx="'+X(x.total)+'" cy="'+Y(x[k])+'" r="4.8" fill="'+c+'" stroke="white"><title>Mốc '+x.i+' · '+x.total+' phút · '+fmt(x[k],7)+'</title></circle>'})
  if(!pts.length)s+='<text x="325" y="96" text-anchor="middle" font-size="16">Chưa có số đo cho chỉ số này</text>'
- $('plot').innerHTML='<svg viewBox="0 0 600 230" font-size="13" fill="#536f81">'+s+'</svg>'
+ $('plot').innerHTML='<svg viewBox="0 0 600 230" font-size="13" fill="#536f81">'+s+'</svg>'+(k==='instant'?'<p style="margin:5px 0 10px">Δm = m₀ − m tại mỗi lần cân. Giá trị âm cho biết mẫu nặng hơn lúc đầu.</p>':'')
 }
 function download(name,body){let link=document.createElement('a');link.href=URL.createObjectURL(new Blob([body],{type:name.endsWith('html')?'text/html;charset=utf-8':name.endsWith('csv')?'text/csv;charset=utf-8':'application/json'}));link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),5000)}
 function csv(){
